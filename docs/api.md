@@ -208,15 +208,30 @@ acknowledgements; it does not mean an unconditional local disk flush.
 
 ## `sequence`
 
-The WIT API operates on an existing sequence ID; sequence creation remains a
-Tarantool schema operation.
+Look up an existing sequence by name or find the sequence attached to a
+space's primary index. A missing name or an existing space without a binding
+returns `none`. An invalid space ID returns a `box-error`. Creating a sequence
+remains a Tarantool schema operation.
 
 ```text
-orders = sequence { id: 1 }
-next_id = sequence.next(orders)?
-current_id = sequence.current(orders)?
-assert(next_id == current_id)
+orders = sequence.sequence-by-name("orders_seq")?
+if orders is none:
+    return "orders_seq is not configured"
+definition = sequence.info(orders.value)?
+next_id = sequence.next(orders.value)?
+
+space = database.space-by-name("orders")?
+if space is some:
+    binding = sequence.sequence-for-space(space.value)?
+    if binding is some:
+        definition = sequence.info(binding.value.seq)?
 ```
+
+`info` copies the definition even before the first `next`. It returns a
+`box-error` if the ID no longer identifies a visible sequence. The binding
+reports the zero-based tuple field number and an optional JSON path
+within that field.
+Both records are snapshots. Look them up again after a schema change.
 
 `current` fails until the sequence has been advanced or set. `reset` restores
 the initial state, after which `current` fails again until another value is

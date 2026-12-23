@@ -1,4 +1,4 @@
-package tarantool:tarantool@0.2.0;
+package tarantool:tarantool@0.3.0;
 
 /// Aggregate imports for components running inside Tarantool.
 ///

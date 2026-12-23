@@ -2,7 +2,7 @@
 
 This repository publishes the Component Model contract for guest components
 that call Tarantool APIs. The current package is
-`tarantool:tarantool@0.2.0`.
+`tarantool:tarantool@0.3.0`.
 
 ## Interface overview
 
@@ -28,20 +28,19 @@ interfaces and Tarantool APIs.
 
 ## Package and world structure
 
-The public package is `tarantool:tarantool@0.2.0`. Its `guest` world is a
+The public package is `tarantool:tarantool@0.3.0`. Its `guest` world is a
 convenience aggregate containing all general-purpose host interfaces. Each
 interface remains independently importable, so components should import only
 the interfaces they need when they do not require the complete API.
 
-The package identity and interface purposes are stable within the `0.2.x`
+The package identity and interface purposes are stable within the `0.3.x`
 line. Breaking changes to interface signatures or aggregate-world membership
 require a new minor version while the package is below `1.0.0`. Patch releases
 are reserved for compatible fixes. Consumer-specific exports and runtime
 implementation details are not part of the aggregate world.
 
-Version `0.2.0` is a new compatibility baseline: all public WIT declarations
-use `@since(version = 0.2.0)`, and no source compatibility with `0.1.x` is
-implied.
+Each `@since` annotation identifies the version that introduced a declaration,
+starting with the `0.2.0` compatibility baseline.
 
 ## Documentation
 
@@ -137,7 +136,7 @@ Include the aggregate world when the component needs the complete API:
 package docs:adder@0.1.0;
 
 world my-world {
-  include tarantool:tarantool/guest@0.2.0;
+  include tarantool:tarantool/guest@0.3.0;
 }
 ```
 
@@ -147,13 +146,13 @@ Import individual interfaces instead when a smaller contract is preferable:
 package docs:sequence-user@0.1.0;
 
 world my-world {
-  import tarantool:tarantool/sequence@0.2.0;
+  import tarantool:tarantool/sequence@0.3.0;
 }
 ```
 
 With either the **manual override** (step 1) or the **registry override**
 (step 2), `wkg wit fetch` pulls in the referenced
-`tarantool:tarantool@0.2.0` package.
+`tarantool:tarantool@0.3.0` package.
 
 ## Generating bindings
 

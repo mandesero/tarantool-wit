@@ -6,6 +6,12 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `sequence-by-name`, `info`, and `sequence-for-space` for looking up existing
+  sequences, reading their definitions, and inspecting primary index bindings.
+- Copied `sequence-info` and `sequence-binding` records in `types`.
+
 ## [0.2.0] - 2026-08-07
 
 ### Added

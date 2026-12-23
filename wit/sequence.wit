@@ -4,6 +4,30 @@ interface sequence {
     @since(version = 0.2.0)
     use types.{sequence, box-error};
 
+    @since(version = 0.3.0)
+    use types.{space, sequence-info, sequence-binding};
+
+    /// Looks up an existing sequence by name.
+    ///
+    /// Returns a copied catalog ID or none if no matching sequence is visible.
+    /// A lookup failure returns a box-error.
+    @since(version = 0.3.0)
+    sequence-by-name: func(name: string) -> result<option<sequence>, box-error>;
+
+    /// Returns a copy of the sequence definition without advancing it.
+    ///
+    /// This works before the first value is generated and after a reset.
+    /// Returns a box-error if the sequence is missing, hidden or unreadable.
+    @since(version = 0.3.0)
+    info: func(seq: sequence) -> result<sequence-info, box-error>;
+
+    /// Looks up the sequence attached to a space's primary index.
+    ///
+    /// Returns none when the space has no visible binding. A missing or
+    /// inaccessible space or a lookup failure returns a box-error.
+    @since(version = 0.3.0)
+    sequence-for-space: func(sp: space) -> result<option<sequence-binding>, box-error>;
+
     /// Generates the next value of the specified sequence.
     ///
     /// This updates the state of the sequence.

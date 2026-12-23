@@ -150,6 +150,38 @@ interface types {
     id: u32,
   }
 
+  /// A copy of a sequence definition, independent of its current value.
+  @since(version = 0.3.0)
+  record sequence-info {
+    /// Catalog ID of the sequence.
+    id: u32,
+    /// Current name of the sequence.
+    name: string,
+    /// First value generated after creation or reset.
+    start: s64,
+    /// Signed increment between successive values.
+    step: s64,
+    /// Inclusive lower bound.
+    min: s64,
+    /// Inclusive upper bound.
+    max: s64,
+    /// Configured cache size.
+    cache: u64,
+    /// Whether generation wraps at the bounds.
+    cycle: bool,
+  }
+
+  /// A copy of the sequence attachment to a space's primary index.
+  @since(version = 0.3.0)
+  record sequence-binding {
+    /// Sequence used to generate the key part.
+    seq: sequence,
+    /// Zero-based tuple field number, independent of key part order.
+    field-no: u32,
+    /// Tarantool JSON path within the field, or none for the whole field.
+    path: option<string>,
+  }
+
   /// Flags used to modify behavior of key parts in index definitions.
   @since(version = 0.2.0)
   flags key-part-flags {
