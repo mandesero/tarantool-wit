@@ -10,6 +10,8 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `index.get-bytes` reads a tuple by key and returns its MessagePack bytes
   without requiring the guest to release a tuple handle.
+- `index.get-many-bytes` reads up to 32 keys from one index and returns
+  optional tuple bytes in input order.
 
 ## [0.3.0] - 2026-12-24
 
