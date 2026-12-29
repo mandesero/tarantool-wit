@@ -55,7 +55,16 @@ if updated is some:
 Index reads use MessagePack arrays as keys. An empty array selects the
 unbounded prefix accepted by operations such as `min`, `max`, and scans.
 
+Use `get-bytes` for a guest-owned copy of the tuple as a MessagePack array.
+Use `get` for a tuple handle that you must release. Both operations require
+a full key, respect the current transaction, and return `ok(none)` when
+no tuple matches.
+
 ```text
+row = index.get-bytes(primary, mp([1]))?
+if row is some:
+    consume(row.value)
+
 tuple = index.get(primary, mp([1]))?
 if tuple is some:
     defer box-tuple.release(tuple.value)
