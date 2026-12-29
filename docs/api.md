@@ -60,6 +60,18 @@ Use `get` for a tuple handle that you must release. Both operations require
 a full key, respect the current transaction, and return `ok(none)` when
 no tuple matches.
 
+Use `get-many-bytes` for independent reads from one index. For example,
+`index.get-many-bytes(primary, mp([[1], [404], [1]]))` returns three entries
+in order, with `none` in the middle if key 404 is missing. Each occurrence
+of key 1 is read separately. The current transaction's isolation rules apply.
+Grouping reads does not guarantee a consistent snapshot.
+
+A call accepts up to 32 keys in a single MessagePack array of at most 64 KiB
+and returns up to 1 MiB of tuple bytes, including repeated tuples. Exceeding
+any limit produces `ER_ILLEGAL_PARAMS` with error type `BatchLimitExceeded`.
+The host validates the entire request structure before reading. A failure
+returns one `box-error` and no partial results.
+
 ```text
 row = index.get-bytes(primary, mp([1]))?
 if row is some:
