@@ -6,6 +6,11 @@ use [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `index.get-bytes` reads a tuple by key and returns its MessagePack bytes
+  without requiring the guest to release a tuple handle.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added
