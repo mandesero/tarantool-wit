@@ -150,9 +150,8 @@ world my-world {
 }
 ```
 
-With either the **manual override** (step 1) or the **registry override**
-(step 2), `wkg wit fetch` pulls in the referenced
-`tarantool:tarantool@0.4.0` package.
+Use the local override for an unreleased version. To fetch from GHCR,
+choose a published version in your `world.wit`.
 
 ## Generating bindings
 
